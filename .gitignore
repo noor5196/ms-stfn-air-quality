@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+env/
+venv/
+data/*.csv
+data/*.pt
+checkpoints/
+*.pth
+.DS_Store

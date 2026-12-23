@@ -1,0 +1,35 @@
+project:
+  name: "MS-STFN Air Quality Forecasting"
+  seed: 42
+  device: "auto" # "cuda", "cpu", or "auto"
+
+data:
+  num_stations: 5
+  num_hours: 1000
+  lookback_hours: 72
+  horizons: [1, 6, 12, 24, 48, 72]
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  features:
+    pollutant_dim: 6    # PM2.5, PM10, NO2, O3, CO, SO2
+    meteo_dim: 6        # u_wind, v_wind, temp, humidity, pressure, pbl_height
+    satellite_dim: 3    # TROPOMI_NO2, TROPOMI_CO, MODIS_AOD
+    fire_dim: 1         # upwind fire hotspot count
+    calendar_dim: 4     # sin/cos hour, sin/cos day_of_year
+
+model:
+  hidden_dim: 64
+  num_heads: 4
+  dropout: 0.2
+  quantiles: [0.1, 0.5, 0.9]
+  num_aqi_classes: 6    # Good, Moderate, USG, Unhealthy, Very Unhealthy, Hazardous
+
+training:
+  batch_size: 32
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  cls_loss_weight: 0.3
+  grad_clip: 1.0
+  checkpoint_dir: "checkpoints"
